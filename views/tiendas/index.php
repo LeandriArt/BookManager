@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/../../includes/bootstrap.php';
+$active='tiendas';
+$model=new Tienda($db);
+$pageTitle='Tiendas';
+$rows=$model->getAll();
+require __DIR__ . '/../../includes/header.php'; ?>
+<section class="card"><div class="section-head"><div><h2>Red de distribución</h2><p><?= count($rows) ?> registros en total</p></div><div class="d-flex gap-2 flex-wrap"><input type="search" data-search class="form-control search-input" placeholder="Buscar tiendas…" aria-label="Buscar tiendas"><a class="btn btn-primary" href="crear.php">+ Nueva tienda</a></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th scope="col">CÓDIGO</th><th scope="col">TIENDA</th><th scope="col">CIUDAD</th><th scope="col">PAÍS</th><th scope="col">ACCIONES</th></tr></thead><tbody><?php foreach($rows as $row): ?><tr data-record><td class="id-label"><?= Web::escape($row['id_tienda']??'Sin editorial') ?></td><td><?= Web::escape($row['nombre_tienda']??'Sin editorial') ?></td><td><?= Web::escape($row['ciudad']??'Sin editorial') ?></td><td><?= Web::escape($row['pais']??'Sin editorial') ?></td><td><div class="actions"><a class="btn btn-outline-secondary" aria-label="Editar <?= Web::escape($row['nombre_tienda']) ?>" href="editar.php?id=<?= rawurlencode($row['id_tienda']) ?>">Editar</a><a class="btn btn-outline-danger" aria-label="Eliminar <?= Web::escape($row['nombre_tienda']) ?>" href="eliminar.php?id=<?= rawurlencode($row['id_tienda']) ?>">Eliminar</a></div></td></tr><?php endforeach; ?><tr data-no-results <?= $rows?'hidden':'' ?>><td colspan="5"><div class="empty-state">No hay registros que mostrar. Puedes agregar uno con el botón de arriba.</div></td></tr></tbody></table></div></section><?php require __DIR__ . '/../../includes/footer.php'; ?>

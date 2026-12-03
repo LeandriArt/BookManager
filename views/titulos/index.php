@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/../../includes/bootstrap.php';
+$active='titulos';
+$model=new Titulo($db);
+$pageTitle='Títulos';
+$rows=$model->getAll();
+require __DIR__ . '/../../includes/header.php'; ?>
+<section class="card"><div class="section-head"><div><h2>Catálogo de libros</h2><p><?= count($rows) ?> registros en total</p></div><div class="d-flex gap-2 flex-wrap"><input type="search" data-search class="form-control search-input" placeholder="Buscar títulos…" aria-label="Buscar títulos"><a class="btn btn-primary" href="crear.php">+ Nuevo título</a></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th scope="col">CÓDIGO</th><th scope="col">TÍTULO</th><th scope="col">EDITORIAL</th><th scope="col">PRECIO</th><th scope="col">ACCIONES</th></tr></thead><tbody><?php foreach($rows as $row): ?><tr data-record><td class="id-label"><?= Web::escape($row['id_titulo']??'Sin editorial') ?></td><td><?= Web::escape($row['titulo']??'Sin editorial') ?></td><td><?= Web::escape($row['nombre_pub']??'Sin editorial') ?></td><td><?= $row['precio']===null?'Sin precio':number_format((float)$row['precio'],2) ?></td><td><div class="actions"><a class="btn btn-outline-secondary" aria-label="Editar <?= Web::escape($row['titulo']) ?>" href="editar.php?id=<?= rawurlencode($row['id_titulo']) ?>">Editar</a><a class="btn btn-outline-danger" aria-label="Eliminar <?= Web::escape($row['titulo']) ?>" href="eliminar.php?id=<?= rawurlencode($row['id_titulo']) ?>">Eliminar</a></div></td></tr><?php endforeach; ?><tr data-no-results <?= $rows?'hidden':'' ?>><td colspan="5"><div class="empty-state">No hay registros que mostrar. Puedes agregar uno con el botón de arriba.</div></td></tr></tbody></table></div></section><?php require __DIR__ . '/../../includes/footer.php'; ?>

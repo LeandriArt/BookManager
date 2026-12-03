@@ -1,0 +1,1 @@
+</main><footer class="app-footer"><span>Bookmanager</span><span>Inventario de libros y red de tiendas</span></footer></div><script src="<?= Web::url('assets/vendor/bootstrap.bundle.min.js') ?>"></script><script src="<?= Web::url('assets/js/dashboard.js') ?>"></script></body></html>
